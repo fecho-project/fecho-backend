@@ -1,0 +1,19 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>fecho — f без подложки</title>
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#8054d2"/>
+      <stop offset="1" stop-color="#ae8ee9"/>
+    </linearGradient>
+    <path id="letter" d="M40 103V62H29V48H40V44C40 27 50 19 67 19Q73 19 78 20V35Q74 34 70 34C62 34 59 37 59 45V48H76V62H59V103Z"/>
+    <clipPath id="inside"><use xlink:href="#letter"/></clipPath>
+    <g id="echo" clip-path="url(#inside)">
+      <use xlink:href="#letter" fill="none" stroke="#9466ff" stroke-width="5"/>
+    </g>
+  </defs>
+  <g transform="translate(-16 -12) scale(1.25)">
+    <use xlink:href="#echo" x="22" opacity=".3"/>
+    <use xlink:href="#echo" x="11" opacity=".6"/>
+    <use xlink:href="#letter" fill="url(#ink)"/>
+  </g>
+</svg>

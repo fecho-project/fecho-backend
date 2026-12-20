@@ -1,0 +1,15 @@
+###
+POST {{$dotenv HOST}}/api/auth/login HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+{
+    "login": "admin",
+    "password": "password"
+}
+
+###
+POST {{$dotenv HOST}}/api/auth/logout HTTP/1.1
+Accept: application/json, text/plain, */*
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}

@@ -1,0 +1,303 @@
+###
+###
+###
+GET {{$dotenv HOST}}/api/my/tracks HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+PUT {{$dotenv HOST}}/api/my/tracks HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "nickname": "Admin",
+    "status": "listening to music",
+    "login": "admin",
+    "password": "newpassword",
+    "password_confirmation": "newpassword"
+}
+###
+POST {{$dotenv HOST}}/api/my/tracks HTTP/1.1
+Accept: application/json, text/plain, /
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Authorization: Bearer {{$dotenv TOKEN}}
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="audio"; filename="sample.mp3"
+Content-Type: audio/mpeg
+
+< ./files/sample.mp3
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="name"
+
+Sample Track
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="author"
+
+Sample Artist
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+###
+PUT {{$dotenv HOST}}/api/my/tracks/01m258hpj7jqcp39e7wxye9k8g HTTP/1.1
+Accept: application/json, text/plain, /
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "name": "Тест название",
+    "author": "Тест автор"
+}
+###
+DELETE {{$dotenv HOST}}/api/my/tracks HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "ids": ["01m2518mwmpdjvm1v6h03swfzb"]
+}
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/my/playlists HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/profile HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+PUT {{$dotenv HOST}}/api/profile HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "nickname": "Admin",
+    "status": "listening to music",
+    "login": "admin",
+    "password": "newpassword",
+    "password_confirmation": "newpassword"
+}
+###
+###
+###
+GET {{$dotenv HOST}}/api/world/sources HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+GET {{$dotenv HOST}}/api/world/sources/hitmo/search?q=группа крови HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+POST {{$dotenv HOST}}/api/my/tracks/import HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "source": "hitmo",
+    "source_id": "47828908",
+    "playlist_ids": ["<id плейлиста>"]
+}
+
+###
+###
+###
+PUT {{$dotenv HOST}}/api/my/tracks/<id строки>/position HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "after_id": null
+}
+
+###
+###
+###
+POST {{$dotenv HOST}}/api/my/tracks/tags HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "ids": ["<id строки>"],
+    "add": ["<id тега>"],
+    "remove": []
+}
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/my/sync HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+GET {{$dotenv HOST}}/api/my/sync?since=2026-10-19T12:00:00.000000Z HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/my/tracks/<id строки>/audio HTTP/1.1
+Authorization: Bearer {{$dotenv TOKEN}}
+Range: bytes=0-1023
+###
+GET {{$dotenv HOST}}/api/world/sources/hitmo/tracks/47828908/audio HTTP/1.1
+Authorization: Bearer {{$dotenv TOKEN}}
+Range: bytes=0-1023
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/images/<id>/512 HTTP/1.1
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+POST {{$dotenv HOST}}/api/my/tracks/<id строки>/cover HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+Content-Type: multipart/form-data; boundary=----FechoBoundary
+
+------FechoBoundary
+Content-Disposition: form-data; name="image"; filename="cover.jpg"
+Content-Type: image/jpeg
+
+< ./files/cover.jpg
+------FechoBoundary--
+###
+POST {{$dotenv HOST}}/api/my/tracks/<id строки>/cover HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+Content-Type: application/json
+
+{"image_id": "<cover_id>"}
+###
+POST {{$dotenv HOST}}/api/my/tracks/<id строки>/cover/find HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+DELETE {{$dotenv HOST}}/api/my/tracks/<id строки>/cover HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+PUT {{$dotenv HOST}}/api/my/tracks/<id строки> HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "note": "Текст песни или любая заметка"
+}
+
+###
+POST {{$dotenv HOST}}/api/my/tracks/<id строки>/lyrics/find HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+###
+DELETE {{$dotenv HOST}}/api/profile/avatar HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+###
+###
+POST {{$dotenv HOST}}/api/my/tracks/copy HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "ids": ["<id строки>"],
+    "playlist_ids": ["<id плейлиста>"]
+}
+
+###
+###
+###
+PUT {{$dotenv HOST}}/api/profile HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "logo_text": "fecho"
+}
+
+###
+###
+###
+GET {{$dotenv HOST}}/api/people HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+POST {{$dotenv HOST}}/api/people/search HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "nickname": "friend"
+}
+
+###
+POST {{$dotenv HOST}}/api/people/USER_ID/subscribe HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+POST {{$dotenv HOST}}/api/subscriptions/SUBSCRIPTION_ID/accept HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+DELETE {{$dotenv HOST}}/api/subscriptions/SUBSCRIPTION_ID HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+POST {{$dotenv HOST}}/api/users HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "login": "user2",
+    "password": "secret123",
+    "nickname": null
+}
+
+###
+GET {{$dotenv HOST}}/api/people/USER_ID/playlists HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+GET {{$dotenv HOST}}/api/people/USER_ID/playlists/PLAYLIST_ID/tracks HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+###
+PUT {{$dotenv HOST}}/api/my/playlists/PLAYLIST_ID HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{$dotenv TOKEN}}
+
+{
+    "is_public": true
+}
+
+###
+POST {{$dotenv HOST}}/api/my/playlists/PLAYLIST_ID/copy HTTP/1.1
+Accept: application/json
+Authorization: Bearer {{$dotenv TOKEN}}

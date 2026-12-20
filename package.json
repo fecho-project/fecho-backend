@@ -1,0 +1,32 @@
+{
+  "name": "fecho",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "format": "prettier --write --experimental-cli resources/js/"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "axios": "^1.20.0",
+    "laravel-echo": "^2.6.1",
+    "lucide-vue-next": "^1.0.0",
+    "pinia": "^4.0.2",
+    "pusher-js": "^8.6.0",
+    "vue": "^3.5.40",
+    "vue-router": "^5.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "laravel-vite-plugin": "^3.2.0",
+    "prettier": "3.9.5",
+    "sass-embedded": "^1.103.1",
+    "vite": "^8.1.5",
+    "vite-plugin-vue-devtools": "^8.1.5"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}
